@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --pmdd-surface: rgba(255, 255, 255, 0.06);
+  --pmdd-border: rgba(255, 255, 255, 0.12);
+  --pmdd-border-subtle: rgba(255, 255, 255, 0.06);
+  --pmdd-glow: rgba(34, 211, 238, 0.35);
+  --background: #030712;
+  --foreground: #f1f5f9;
+}
+
+.light {
+  --pmdd-surface: rgba(255, 255, 255, 0.72);
+  --pmdd-border: rgba(15, 23, 42, 0.12);
+  --pmdd-border-subtle: rgba(15, 23, 42, 0.06);
+  --pmdd-glow: rgba(99, 102, 241, 0.25);
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(167, 139, 250, 0.1), transparent);
+  }
+  .light body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(34, 211, 238, 0.06), transparent);
+  }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border backdrop-blur-xl;
+    background: var(--pmdd-surface);
+    border-color: var(--pmdd-border);
+    box-shadow:
+      0 4px 24px rgba(0, 0, 0, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    @apply glass;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.2),
+      0 0 0 1px rgba(34, 211, 238, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .neon-text {
+    @apply bg-gradient-to-r from-pmdd-cyan via-pmdd-violet to-pmdd-pink bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all;
+    @apply bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg shadow-cyan-500/25;
+    @apply hover:shadow-cyan-500/40 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium backdrop-blur transition-all;
+    border-color: var(--pmdd-border);
+    background: var(--pmdd-surface);
+    @apply hover:border-cyan-500/40 hover:bg-cyan-500/10;
+  }
+
+  .section-title {
+    @apply text-2xl font-bold tracking-tight md:text-3xl;
+  }
+
+  .data-table {
+    @apply w-full text-left text-sm;
+  }
+  .data-table th {
+    @apply border-b px-3 py-2 font-semibold text-cyan-400/90;
+    border-color: var(--pmdd-border);
+  }
+  .data-table td {
+    @apply border-b px-3 py-2;
+    border-color: var(--pmdd-border-subtle);
+  }
+}
+
+/* Print styles for report */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
